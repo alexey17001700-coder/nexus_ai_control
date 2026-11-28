@@ -1266,11 +1266,11 @@ async function askAI(q){
     const msgs=[];
     if(p.sys)msgs.push({role:'system',content:p.sys});
     msgs.push({role:'user',content:q});
-    const r=await fetch(p.url+'/chat/completions',{method:'POST',
+    const r=await fetch(apiUrl(p.url),{method:'POST',
       headers:Object.assign({'Content-Type':'application/json'},p.key?{Authorization:'Bearer '+p.key}:{}),
       body:JSON.stringify({model:p.model||'gpt-4o-mini',messages:msgs,stream:false})});
     const d=await r.json();
-    return d.choices?.[0]?.message?.content||'пусто';
+    return parseAnswer(d)||'пусто';
   }catch(e){return 'ошибка ИИ: '+e.message;}
 }
 function brReport(id,action,res){
