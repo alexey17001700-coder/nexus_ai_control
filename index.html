@@ -733,9 +733,19 @@ const PRESETS=[
   {name:'OpenRouter',  url:'https://openrouter.ai/api/v1',         model:'openai/gpt-4o-mini'},
   {name:'DeepSeek',    url:'https://api.deepseek.com/v1',          model:'deepseek-chat'},
   {name:'Groq',        url:'https://api.groq.com/openai/v1',       model:'llama-3.3-70b-versatile'},
-  {name:'Штаб (локально)', url:'http://127.0.0.1:8001/v1',         model:'zveno'},
+  {name:'Zveno (Штаб)', url:'https://shtab-boss.duckdns.org:8443', model:'zveno'},
   {name:'Свой сервер', url:'',                                     model:''}
 ];
+
+/* ================= ШТАБ (ZVENO) =================
+   Штаб отвечает на КОРНЕ (POST /), а не на /chat/completions.
+   Ключ ZVENO хранится на сервере Штаба — в приложении он НЕ нужен. */
+const isShtab=u=>/duckdns\.org|shtab-boss|:8443/i.test(String(u||''));
+const apiUrl=u=>{const b=String(u||'').replace(/\/+$/,'');return isShtab(b)?b:b+'/chat/completions';};
+function parseAnswer(d){
+  if(!d)return '';
+  return d.choices?.[0]?.message?.content || d.message?.content || d.answer || d.reply || d.content || d.text || '';
+}
 
 /* ================= НАВИГАЦИЯ ================= */
 function go(v){
