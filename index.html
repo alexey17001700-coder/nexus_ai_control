@@ -1794,6 +1794,7 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t
 
 if(!providers.length){
   providers=PRESETS.slice(0,4).map(p=>({id:uid(),name:p.name,url:p.url,model:p.model,key:'',sys:'',_ok:null}));
+  providers.push({id:uid(),name:'Zveno (Штаб)',url:'https://shtab-boss.duckdns.org:8443',model:'zveno',key:'',sys:'',_ok:null});
   activeId=providers[0].id;save();
 }
 if(!activeId&&providers[0])activeId=providers[0].id;
