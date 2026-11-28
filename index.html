@@ -874,6 +874,11 @@ function delProvider(){
 async function testConn(){
   const url=$('fUrl').value.trim().replace(/\/+$/,''), key=$('fKey').value.trim();
   if(!url)return toast('Нет Base URL');
+  if(isShtab(url)){
+    $('testOut').innerHTML='<span style="color:var(--acc)">✔ Это Штаб (Zveno). Ключ не нужен — он хранится на сервере. Проверка будет при первом сообщении.</span>';
+    const p=editingId?providers.find(x=>x.id===editingId):null; if(p){p._ok=true;save();}
+    return;
+  }
   $('testOut').innerHTML='<span class="spin"></span> Проверяю...';
   try{
     const r=await fetch(url+'/models',{headers:key?{Authorization:'Bearer '+key}:{}});
