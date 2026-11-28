@@ -947,14 +947,14 @@ async function send(textArg){
   chats[activeId].slice(-20).forEach(m=>msgs.push({role:m.role,content:m.content}));
 
   try{
-    const r=await fetch(p.url+'/chat/completions',{
+    const r=await fetch(apiUrl(p.url),{
       method:'POST',
       headers:Object.assign({'Content-Type':'application/json'}, p.key?{Authorization:'Bearer '+p.key}:{}),
       body:JSON.stringify({model:p.model||'gpt-4o-mini',messages:msgs,stream:false})
     });
     if(!r.ok){throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,160));}
     const d=await r.json();
-    ans=d.choices?.[0]?.message?.content || d.message?.content || '(пустой ответ)';
+    ans=parseAnswer(d) || '(пустой ответ)';
     chats[activeId].push({role:'assistant',content:ans});
     if(voice.speak)doSpeak(ans);
     p._ok=true;
