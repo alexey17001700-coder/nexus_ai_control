@@ -845,11 +845,18 @@ function openEditor(id){
   $('fModel').value=p?p.model:'';
   $('fKey').value=p?p.key:'';
   $('fSys').value=p?(p.sys||''):'';
+  $('presetChips').innerHTML=PRESETS.map((x,i)=>`<span class="chip" onclick="usePreset(${i})">${esc(x.name)}</span>`).join('');
   $('delBtn').style.display=p?'block':'none';
   $('testOut').textContent='';
   $('sheet').classList.add('on');
 }
 function closeEditor(){$('sheet').classList.remove('on');editingId=null;}
+function usePreset(i){
+  const p=PRESETS[i];if(!p)return;
+  $('fName').value=p.name;$('fUrl').value=p.url;$('fModel').value=p.model;
+  if(isShtab(p.url))$('fKey').value='';
+  toast('Пресет: '+p.name);
+}
 
 function saveProvider(){
   const name=$('fName').value.trim(), url=$('fUrl').value.trim().replace(/\/+$/,'');
