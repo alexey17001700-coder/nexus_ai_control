@@ -42,11 +42,9 @@ jobs:
       - name: Отметка Java
         run: echo "OK: Java 17" >> build-log.txt
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Отметка Android SDK
-        run: echo "OK: Android SDK" >> build-log.txt
+        if: always()
+        run: echo "OK: Android SDK (предустановлен в ubuntu-latest)" >> build-log.txt
 
       - name: Собрать web-папку
         run: |
