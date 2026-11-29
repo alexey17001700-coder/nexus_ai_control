@@ -113,3 +113,21 @@ jobs:
           name: nexus-ai-control-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Записать лог сборки в репозиторий
+        if: always()
+        run: |
+          {
+            echo "# Лог сборки APK"
+            echo ""
+            echo "Статус: ${{ job.status }}"
+            echo ""
+            echo '```'
+            if [ -f build-log.txt ]; then tail -c 30000 build-log.txt; else echo "build-log.txt не создан"; fi
+            echo '```'
+          } > BUILD_LOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add BUILD_LOG.md
+          git commit -m "build log [skip ci]" || echo "нет изменений"
+          git push || echo "push не удался"
