@@ -44,7 +44,9 @@ jobs:
           npx cap add android 2>&1 | tee -a build-log.txt
 
       - name: Синхронизировать
-        run: npx cap sync android
+        run: |
+          set -o pipefail
+          npx cap sync android 2>&1 | tee -a build-log.txt
 
       - name: Внедрить нативный модуль NexusNative
         run: |
