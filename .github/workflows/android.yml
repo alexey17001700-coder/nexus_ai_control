@@ -32,7 +32,7 @@ jobs:
           cp index.html manifest.json icon.svg www/
 
       - name: Установить зависимости
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Добавить Android-платформу
         run: npx cap add android
