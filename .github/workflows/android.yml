@@ -12,14 +12,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        continue-on-error: true
 
       - name: Начать лог
+        if: always()
         run: |
           echo "# Лог сборки APK" > build-log.txt
           echo "Старт: $(date -u)" >> build-log.txt
-          echo "OK: Checkout" >> build-log.txt
+          echo "Checkout outcome: ${{ steps.checkout.outcome }}" >> build-log.txt
           echo "Ветка: ${{ github.ref_name }}" >> build-log.txt
           echo "Событие: ${{ github.event_name }}" >> build-log.txt
+          echo "Runner: ${{ runner.os }}" >> build-log.txt
+          cat build-log.txt
 
       - name: Node 20
         uses: actions/setup-node@v4
