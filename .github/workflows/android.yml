@@ -14,10 +14,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Начать лог
+        run: |
+          echo "# Лог сборки APK" > build-log.txt
+          echo "Старт: $(date -u)" >> build-log.txt
+          echo "OK: Checkout" >> build-log.txt
+
       - name: Node 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Отметка Node
+        run: echo "OK: Node 20" >> build-log.txt
 
       - name: Java 17
         uses: actions/setup-java@v4
@@ -25,13 +34,21 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Отметка Java
+        run: echo "OK: Java 17" >> build-log.txt
+
       - name: Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Отметка Android SDK
+        run: echo "OK: Android SDK" >> build-log.txt
+
       - name: Собрать web-папку
         run: |
+          set -o pipefail
           mkdir -p www
-          cp index.html manifest.json icon.svg www/
+          cp index.html manifest.json icon.svg www/ 2>&1 | tee -a build-log.txt
+          echo "OK: web-папка" >> build-log.txt
 
       - name: Установить зависимости
         run: |
