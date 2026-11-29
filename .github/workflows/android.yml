@@ -39,7 +39,9 @@ jobs:
           npm install --no-audit --no-fund --legacy-peer-deps 2>&1 | tee -a build-log.txt
 
       - name: Добавить Android-платформу
-        run: npx cap add android
+        run: |
+          set -o pipefail
+          npx cap add android 2>&1 | tee -a build-log.txt
 
       - name: Синхронизировать
         run: npx cap sync android
