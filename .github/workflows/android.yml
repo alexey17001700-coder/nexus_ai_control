@@ -2,7 +2,6 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -19,6 +18,8 @@ jobs:
           echo "# Лог сборки APK" > build-log.txt
           echo "Старт: $(date -u)" >> build-log.txt
           echo "OK: Checkout" >> build-log.txt
+          echo "Ветка: ${{ github.ref_name }}" >> build-log.txt
+          echo "Событие: ${{ github.event_name }}" >> build-log.txt
 
       - name: Node 20
         uses: actions/setup-node@v4
