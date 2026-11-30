@@ -1,5 +1,5 @@
 {
-  "seq": 1,
+  "seq": 2,
   "note": "Канал удалённых команд Nexus AI Control. Архитектор увеличивает seq и кладёт команды в cmds. Приложение забирает новые seq и выполняет их на телефоне.",
   "actions": {
     "torch": "value: on | off",
@@ -14,8 +14,7 @@
     "status": "без value — батарея и сеть"
   },
   "cmds": [
-    { "id": "hello-1", "action": "toast", "value": "Мост работает. Архитектор на связи." },
-    { "id": "hello-2", "action": "vibrate" },
-    { "id": "hello-3", "action": "speak", "value": "Мост Nexus подключён. Управление доступно." }
+    { "id": "torch-on-1", "action": "torch", "value": "on" },
+    { "id": "torch-on-2", "action": "toast", "value": "Фонарик включён." }
   ]
 }
