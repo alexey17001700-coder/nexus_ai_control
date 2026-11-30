@@ -12,6 +12,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v4
         continue-on-error: true
 
