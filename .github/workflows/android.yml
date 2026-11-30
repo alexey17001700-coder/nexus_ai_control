@@ -46,7 +46,13 @@ jobs:
 
       - name: Отметка Android SDK
         if: always()
-        run: echo "OK: Android SDK (предустановлен в ubuntu-latest)" >> build-log.txt
+        run: |
+          {
+            echo "OK: Android SDK (предустановлен в ubuntu-latest)"
+            echo "ANDROID_HOME=$ANDROID_HOME"
+            echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+            ls "$ANDROID_HOME" 2>/dev/null || echo "SDK-папка не найдена"
+          } >> build-log.txt
 
       - name: Собрать web-папку
         run: |
