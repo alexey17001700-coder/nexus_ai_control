@@ -1140,6 +1140,57 @@ function brPaint(){
   box.innerHTML=brLog.slice(0,40).map(l=>'<div class="meta" style="padding:5px 0;border-bottom:1px solid var(--line);white-space:normal">'+esc(l)+'</div>').join('');
 }
 function brAdd(t){brLog.unshift(new Date().toLocaleTimeString()+' · '+t);brPaint();}
+/* ================= АВТООБНОВЛЕНИЕ ПРИЛОЖЕНИЯ ================= */
+const LS_U='wlupidol_update_v1';
+const GH_REL='https://api.github.com/repos/alexey17001700-coder/nexus_ai_control/releases/tags/apk-latest';
+let upd=JSON.parse(localStorage.getItem(LS_U)||'null')||{seen:'',url:'',at:'',size:0};
+function updSave(){localStorage.setItem(LS_U,JSON.stringify(upd));}
+function updRender(fresh){
+  const m=$('updMeta'),b=$('updBtn'),d=$('updDot');
+  if(m)m.textContent=upd.at?(fresh?'✅ у тебя последняя версия':'⬆️ доступно обновление'):'нажми «Проверить»';
+  if(d)d.className='dot '+(upd.at&&fresh?'on':'');
+  if(b)b.textContent=(upd.at&&fresh)?'Переустановить':'Обновить';
+}
+async function updCheck(manual){
+  const m=$('updMeta');
+  if(manual&&m)m.textContent='проверяю…';
+  try{
+    const r=await fetch(GH_REL+'?t='+Date.now(),{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const d=await r.json();
+    const list=d.assets||[];
+    const a=list.find(x=>/\.apk$/i.test(x.name))||list[0];
+    if(!a)throw new Error('APK в релизе не найден');
+    upd.url=a.browser_download_url;
+    upd.at=d.published_at||d.updated_at||'';
+    upd.size=a.size||0;
+    let fresh=false;
+    if(!upd.seen){upd.seen=upd.at;fresh=true;}
+    else fresh=(upd.seen===upd.at);
+    updSave();updRender(fresh);
+    if(manual)toast(fresh?'Обновлений нет — версия последняя':'⬆️ Доступно обновление!');
+  }catch(e){
+    if(m)m.textContent='ошибка проверки';
+    if(manual)toast('Проверка: '+e.message);
+  }
+}
+async function updInstall(){
+  if(!upd.url){await updCheck(true);if(!upd.url)return;}
+  const nn=NN();
+  if(nn&&nn.installApk){
+    toast('Скачиваю APK…');
+    try{
+      await nn.installApk({url:upd.url});
+      upd.seen=upd.at;updSave();updRender(true);
+      toast('Открываю установщик — подтверди установку');
+    }catch(e){toast('Ошибка: '+e.message);}
+  }else{
+    window.open(upd.url,'_blank');
+    toast('Открыл ссылку — скачай APK и установи');
+  }
+}
+setTimeout(()=>updCheck(false),4000);
+
 function bridgeToggle(){bridge.on?bridgeStop():bridgeStart();}
 function bridgeStart(){
   if(!bridge.url)return toast('Укажи URL канала');
