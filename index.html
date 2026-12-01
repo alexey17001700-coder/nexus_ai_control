@@ -757,6 +757,7 @@ function go(v){
   $('view-'+v).classList.add('on');
   document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
   $('composer').style.display = (v==='chat')?'flex':'none';
+document.body.classList.toggle('chat-on', v==='chat');
   if(v==='chat'){renderChips();renderMsgs();setTimeout(()=>$('input').focus(),120);}
   if(v==='ai')renderAI();
   if(v==='phone')renderCmds();
