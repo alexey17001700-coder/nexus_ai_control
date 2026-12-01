@@ -873,6 +873,13 @@ function openEditor(id){
   $('sheet').classList.add('on');
 }
 function closeEditor(){$('sheet').classList.remove('on');editingId=null;}
+function activateEditing(){
+  if(!editingId)return;
+  const p=providers.find(x=>x.id===editingId);
+  setActive(editingId);
+  closeEditor();
+  toast('Активный ИИ: '+(p?p.name:''));
+}
 function usePreset(i){
   const p=PRESETS[i];if(!p)return;
   $('fName').value=p.name;$('fUrl').value=p.url;$('fModel').value=p.model;
