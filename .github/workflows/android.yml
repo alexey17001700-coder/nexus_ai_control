@@ -69,6 +69,7 @@ jobs:
           cp native/android/NexusAccessibilityService.java.txt "$D/NexusAccessibilityService.java"
           cp native/android/MainActivity.java.txt "$D/MainActivity.java"
           cp native/android/nexus_accessibility.xml.txt android/app/src/main/res/xml/nexus_accessibility.xml
+          cp native/android/file_paths.xml.txt android/app/src/main/res/xml/file_paths.xml
           python3 scripts/inject_manifest.py 2>&1 | tee -a build-log.txt
           echo "--- java ---" >> build-log.txt
           ls -la "$D" >> build-log.txt
