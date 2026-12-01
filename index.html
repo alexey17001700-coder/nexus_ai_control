@@ -1176,7 +1176,7 @@ async function updCheck(manual){
     const a=list.find(x=>/\.apk$/i.test(x.name))||list[0];
     if(!a)throw new Error('APK в релизе не найден');
     upd.url=a.browser_download_url;
-    upd.at=d.published_at||d.updated_at||'';
+    upd.at=a.updated_at||d.updated_at||d.published_at||'';
     upd.size=a.size||0;
     let fresh=false;
     if(!upd.seen){upd.seen=upd.at;fresh=true;}
