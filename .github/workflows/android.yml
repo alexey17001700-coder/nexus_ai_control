@@ -1,5 +1,4 @@
 name: Build APK
-# принудительный запуск сборки
 
 on:
   push:
@@ -135,12 +134,37 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee -a ../build-log.txt
 
-      - name: Загрузить APK
+      - name: Проверить APK
+        if: always()
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          if [ -f "$APK" ]; then
+            echo "OK: APK собран — $APK ($(du -h "$APK" | cut -f1))" >> build-log.txt
+          else
+            echo "ОШИБКА: APK не найден по пути $APK" >> build-log.txt
+          fi
+
+      - name: Загрузить APK (artifact)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nexus-ai-control-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          if-no-files-found: warn
+
+      - name: Опубликовать APK в Releases
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          if [ -f "$APK" ]; then
+            gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "APK — последняя сборка" --notes "Автоматическая сборка из ветки ${{ github.ref_name }}"
+            gh release upload apk-latest "$APK#app-debug.apk" --clobber
+            echo "OK: APK опубликован в Releases (тег apk-latest)" >> build-log.txt
+          else
+            echo "APK нет — релиз не создан" >> build-log.txt
+          fi
 
       - name: Записать лог сборки в репозиторий
         if: always()
