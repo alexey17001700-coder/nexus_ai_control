@@ -868,6 +868,7 @@ function openEditor(id){
   $('fSys').value=p?(p.sys||''):'';
   $('presetChips').innerHTML=PRESETS.map((x,i)=>`<span class="chip" onclick="usePreset(${i})">${esc(x.name)}</span>`).join('');
   $('delBtn').style.display=p?'block':'none';
+  const ab=$('actBtn');if(ab){ab.style.display=p?'block':'none';ab.textContent=(p&&p.id===activeId)?'✓ Уже активен':'✅ Сделать активным';}
   $('testOut').textContent='';
   $('sheet').classList.add('on');
 }
