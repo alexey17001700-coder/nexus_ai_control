@@ -138,6 +138,11 @@ jobs:
           ls -la "$D" >> build-log.txt
 
       - name: Собрать APK
+        env:
+          NEXUS_KEYSTORE: ${{ github.workspace }}/keystore/nexus.jks
+          NEXUS_STORE_PASS: nexus12345
+          NEXUS_KEY_ALIAS: nexus
+          NEXUS_KEY_PASS: nexus12345
         run: |
           set -o pipefail
           cd android
