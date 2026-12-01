@@ -1,12 +1,8 @@
 # Лог ошибок сборки APK
 
-Этот файл автоматически заполняется при каждой сборке (workflow **Build APK**).
-Сюда попадают только строки с ошибками (error / failed / exception / cannot find / unresolved).
+Статус: success
+Время: Tue Dec  1 16:05:29 UTC 2026
 
-Если сборка успешна — тут будет написано «Ошибок не найдено».
-
-Полный лог сборки — в файле `BUILD_LOG.md`.
-
----
-
-Статус: ожидание первой сборки
+```
+ - Improved suggestions to resolve errors in console output
+```
