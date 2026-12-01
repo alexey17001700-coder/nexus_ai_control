@@ -837,14 +837,19 @@ function renderAI(){
   }
   box.innerHTML=providers.map(p=>{
     const st=p._ok===true?'on':(p._ok===false?'off':'');
-    return `<div class="card tap" onclick="openEditor('${p.id}')">
-      <div class="row">
+    const act=p.id===activeId;
+    return `<div class="card">
+      <div class="row tap" onclick="openEditor('${p.id}')">
         <span class="dot ${st}"></span>
         <div class="grow">
           <div class="name">${esc(p.name)}</div>
           <div class="meta">${esc(p.model||'—')} · ${esc((p.url||'').replace(/^https?:\/\//,'').slice(0,32)||'нет URL')}</div>
         </div>
-        ${p.id===activeId?'<span class="badge acc">активен</span>':''}
+        ${act?'<span class="badge acc">активен</span>':''}
+      </div>
+      <div class="row" style="margin-top:10px;gap:8px">
+        <button class="btn ${act?'ghost':'pri'}" style="flex:1;padding:8px;font-size:13px" onclick="setActive('${p.id}')">${act?'✓ Активен':'Сделать активным'}</button>
+        <button class="btn ghost" style="flex:0 0 auto;padding:8px 12px;font-size:13px" onclick="openEditor('${p.id}')">⚙ Настроить</button>
       </div>
     </div>`;
   }).join('');
