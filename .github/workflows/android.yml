@@ -124,8 +124,27 @@ jobs:
             if [ -f build-log.txt ]; then tail -c 30000 build-log.txt; else echo "build-log.txt не создан"; fi
             echo '```'
           } > BUILD_LOG.md
+          {
+            echo "# Лог ошибок сборки APK"
+            echo ""
+            echo "Статус: ${{ job.status }}"
+            echo "Время: $(date -u)"
+            echo ""
+            if [ -f build-log.txt ]; then
+              ERR=$(grep -iE "error|failed|failure|exception|cannot find|unresolved|BUILD FAILED" build-log.txt | grep -viE "warn|deprecat|NO-SOURCE|UP-TO-DATE" | tail -n 80)
+              if [ -n "$ERR" ]; then
+                echo '```'
+                echo "$ERR"
+                echo '```'
+              else
+                echo "Ошибок не найдено"
+              fi
+            else
+              echo "build-log.txt не создан — сборка упала до первого шага"
+            fi
+          } > ERROR_LOG.md
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add BUILD_LOG.md
+          git add BUILD_LOG.md ERROR_LOG.md
           git commit -m "build log [skip ci]" || echo "нет изменений"
           git push || echo "push не удался"
