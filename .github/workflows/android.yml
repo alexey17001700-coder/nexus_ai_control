@@ -52,6 +52,17 @@ jobs:
           set -o pipefail
           npx cap add android 2>&1 | tee -a build-log.txt
 
+      - name: Поднять версию APK
+        run: |
+          set -o pipefail
+          G=android/app/build.gradle
+          VER=$(node -p "require('./package.json').version")
+          VC=${{ github.run_number }}
+          sed -i -E "s/versionCode [0-9]+/versionCode ${VC}/" "$G"
+          sed -i -E "s/versionName \"[^\"]*\"/versionName \"${VER}\"/" "$G"
+          echo "--- version ---" >> build-log.txt
+          grep -nE "versionCode|versionName" "$G" | tee -a build-log.txt
+
       - name: Синхронизировать
         run: |
           set -o pipefail
