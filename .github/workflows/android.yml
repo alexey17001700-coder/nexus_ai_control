@@ -90,31 +90,6 @@ jobs:
             echo "OK: постоянный ключ подписи найден — подпись стабильная" >> build-log.txt
           fi
 
-      - name: Настроить подпись
-        run: |
-          set -o pipefail
-          G=android/app/build.gradle
-          cat >> "$G" <<'EOF'
-
-          // --- Nexus: постоянная подпись (автодобавлено) ---
-          android {
-              signingConfigs {
-                  nexus {
-                      storeFile file(System.getenv("NEXUS_KEYSTORE") ?: "../../keystore/nexus.jks")
-                      storePassword System.getenv("NEXUS_STORE_PASS")
-                      keyAlias System.getenv("NEXUS_KEY_ALIAS")
-                      keyPassword System.getenv("NEXUS_KEY_PASS")
-                  }
-              }
-              buildTypes {
-                  debug {
-                      signingConfig signingConfigs.nexus
-                  }
-              }
-          }
-          EOF
-          echo "OK: подпись подключена к debug-сборке" >> build-log.txt
-
       - name: Синхронизировать
         run: |
           set -o pipefail
