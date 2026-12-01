@@ -11,19 +11,18 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        id: checkout
         uses: actions/checkout@v4
-        continue-on-error: true
 
       - name: Начать лог
         if: always()
         run: |
-          echo "# Лог сборки APK" > build-log.txt
-          echo "Старт: $(date -u)" >> build-log.txt
-          echo "Checkout outcome: ${{ steps.checkout.outcome }}" >> build-log.txt
-          echo "Ветка: ${{ github.ref_name }}" >> build-log.txt
-          echo "Событие: ${{ github.event_name }}" >> build-log.txt
-          echo "Runner: ${{ runner.os }}" >> build-log.txt
+          {
+            echo "# Лог сборки APK"
+            echo "Старт: $(date -u)"
+            echo "Ветка: ${{ github.ref_name }}"
+            echo "Событие: ${{ github.event_name }}"
+            echo "Runner: ${{ runner.os }}"
+          } > build-log.txt
           cat build-log.txt
 
       - name: Node 20
@@ -31,33 +30,16 @@ jobs:
         with:
           node-version: 20
 
-      - name: Отметка Node
-        run: echo "OK: Node 20" >> build-log.txt
-
       - name: Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Отметка Java
-        run: echo "OK: Java 17" >> build-log.txt
-
-      - name: Отметка Android SDK
-        if: always()
-        run: |
-          {
-            echo "OK: Android SDK (предустановлен в ubuntu-latest)"
-            echo "ANDROID_HOME=$ANDROID_HOME"
-            echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-            ls "$ANDROID_HOME" 2>/dev/null || echo "SDK-папка не найдена"
-          } >> build-log.txt
-
       - name: Собрать web-папку
         run: |
-          set -o pipefail
           mkdir -p www
-          cp index.html manifest.json icon.svg www/ 2>&1 | tee -a build-log.txt
+          cp index.html manifest.json icon.svg www/
           echo "OK: web-папка" >> build-log.txt
 
       - name: Установить зависимости
@@ -77,6 +59,7 @@ jobs:
 
       - name: Внедрить нативный модуль NexusNative
         run: |
+          set -o pipefail
           D=android/app/src/main/java/com/nexus/aicontrol
           mkdir -p "$D" android/app/src/main/res/xml
           cp native/android/NexusNativePlugin.java.txt "$D/NexusNativePlugin.java"
@@ -86,46 +69,9 @@ jobs:
           cp native/android/NexusAccessibilityService.java.txt "$D/NexusAccessibilityService.java"
           cp native/android/MainActivity.java.txt "$D/MainActivity.java"
           cp native/android/nexus_accessibility.xml.txt android/app/src/main/res/xml/nexus_accessibility.xml
-          python3 - <<'PY'
-          p = 'android/app/src/main/AndroidManifest.xml'
-          s = open(p).read()
-          perms = [
-              'android.permission.FLASHLIGHT',
-              'android.permission.POST_NOTIFICATIONS',
-              'android.permission.MODIFY_AUDIO_SETTINGS',
-              'android.permission.FOREGROUND_SERVICE',
-              'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION',
-              'android.permission.SYSTEM_ALERT_WINDOW',
-              'android.permission.RECORD_AUDIO',
-          ]
-          queries = (
-              '    <queries>\n'
-              '        <intent><action android:name="android.speech.RecognitionService"/></intent>\n'
-              '        <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>\n'
-              '    </queries>\n'
-          )
-          if '<queries>' not in s:
-              s = s.replace('<application', queries + '    <application', 1)
-          add = ''.join('    <uses-permission android:name="%s"/>\n' % x for x in perms if x not in s)
-          s = s.replace('<application', add + '    <application', 1)
-          svc = (
-              '    <service android:name=".ScreenCaptureService" '
-              'android:foregroundServiceType="mediaProjection" android:exported="false"/>\n'
-              '    <service android:name=".NexusAccessibilityService" android:exported="true" '
-              'android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">\n'
-              '        <intent-filter>\n'
-              '            <action android:name="android.accessibilityservice.AccessibilityService"/>\n'
-              '        </intent-filter>\n'
-              '        <meta-data android:name="android.accessibilityservice" '
-              'android:resource="@xml/nexus_accessibility"/>\n'
-              '    </service>\n'
-          )
-          s = s.replace('</application>', svc + '</application>', 1)
-          open(p, 'w').write(s)
-          print(s)
-          PY
-          echo "--- java ---"
-          ls -la "$D"
+          python3 scripts/inject_manifest.py 2>&1 | tee -a build-log.txt
+          echo "--- java ---" >> build-log.txt
+          ls -la "$D" >> build-log.txt
 
       - name: Собрать APK
         run: |
