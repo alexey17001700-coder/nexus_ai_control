@@ -63,6 +63,58 @@ jobs:
           echo "--- version ---" >> build-log.txt
           grep -nE "versionCode|versionName" "$G" | tee -a build-log.txt
 
+      - name: Подготовить ключ подписи
+        env:
+          NEXUS_KEY_ALIAS: nexus
+          NEXUS_KEY_PASS: nexus12345
+          NEXUS_STORE_PASS: nexus12345
+        run: |
+          set -o pipefail
+          KS=keystore/nexus.jks
+          mkdir -p keystore
+          if [ ! -f "$KS" ]; then
+            keytool -genkeypair -v \
+              -keystore "$KS" \
+              -alias "$NEXUS_KEY_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$NEXUS_STORE_PASS" \
+              -keypass "$NEXUS_KEY_PASS" \
+              -dname "CN=Nexus AI Control, OU=Dev, O=Nexus, L=Moscow, C=RU" 2>&1 | tee -a build-log.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add "$KS"
+            git commit -m "signing key [skip ci]" || echo "нет изменений"
+            git push || echo "push ключа не удался"
+            echo "OK: ключ подписи создан и сохранён в репозитории" >> build-log.txt
+          else
+            echo "OK: постоянный ключ подписи найден — подпись стабильная" >> build-log.txt
+          fi
+
+      - name: Настроить подпись
+        run: |
+          set -o pipefail
+          G=android/app/build.gradle
+          cat >> "$G" <<'EOF'
+
+          // --- Nexus: постоянная подпись (автодобавлено) ---
+          android {
+              signingConfigs {
+                  nexus {
+                      storeFile file(System.getenv("NEXUS_KEYSTORE") ?: "../../keystore/nexus.jks")
+                      storePassword System.getenv("NEXUS_STORE_PASS")
+                      keyAlias System.getenv("NEXUS_KEY_ALIAS")
+                      keyPassword System.getenv("NEXUS_KEY_PASS")
+                  }
+              }
+              buildTypes {
+                  debug {
+                      signingConfig signingConfigs.nexus
+                  }
+              }
+          }
+          EOF
+          echo "OK: подпись подключена к debug-сборке" >> build-log.txt
+
       - name: Синхронизировать
         run: |
           set -o pipefail
