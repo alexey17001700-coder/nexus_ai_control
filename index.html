@@ -1386,7 +1386,7 @@ async function askAI(q){
   if(!p)return 'нет активного ИИ';
   try{
     const msgs=[];
-    if(p.sys)msgs.push({role:'system',content:p.sys});
+    msgs.push({role:'system',content:p.sys||SYS_PROMPT});
     msgs.push({role:'user',content:q});
     const r=await fetch(apiUrl(p.url),{method:'POST',
       headers:Object.assign({'Content-Type':'application/json'},p.key?{Authorization:'Bearer '+p.key}:{}),
