@@ -19,6 +19,7 @@ perms = [
     'android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION',
     'android.permission.SYSTEM_ALERT_WINDOW',
     'android.permission.RECORD_AUDIO',
+    'android.permission.REQUEST_INSTALL_PACKAGES',
 ]
 
 queries = (
