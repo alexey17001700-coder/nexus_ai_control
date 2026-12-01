@@ -49,7 +49,18 @@ svc = (
     'android:resource="@xml/nexus_accessibility"/>\n'
     '    </service>\n'
 )
-s = s.replace('</application>', svc + '</application>', 1)
+provider = (
+    '    <provider\n'
+    '        android:name="androidx.core.content.FileProvider"\n'
+    '        android:authorities="${applicationId}.fileprovider"\n'
+    '        android:exported="false"\n'
+    '        android:grantUriPermissions="true">\n'
+    '        <meta-data\n'
+    '            android:name="android.support.FILE_PROVIDER_PATHS"\n'
+    '            android:resource="@xml/file_paths" />\n'
+    '    </provider>\n'
+)
+s = s.replace('</application>', provider + svc + '</application>', 1)
 
 open(P, 'w', encoding='utf-8').write(s)
 print('OK: AndroidManifest.xml обновлён')
