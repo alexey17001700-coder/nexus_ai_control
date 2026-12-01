@@ -4,7 +4,7 @@
 
 ```
 # Лог сборки APK
-Старт: Tue Dec  1 16:03:33 UTC 2026
+Старт: Tue Dec  1 16:07:52 UTC 2026
 Ветка: main
 Событие: push
 Runner: Linux
@@ -14,12 +14,12 @@ npm warn deprecated glob@9.3.5: Old versions of glob are not supported, and cont
 
 added 106 packages in 4s
 [warn] The bundledWebRuntime configuration option has been deprecated. Can be safely deleted.
-✔ Adding native android project in android in 31.34ms
-✔ add in 31.58ms
-✔ Copying web assets from www to android/app/src/main/assets/public in 2.01ms
-✔ Creating capacitor.config.json in android/app/src/main/assets in 324.13μs
-✔ copy android in 9.73ms
-✔ Updating Android plugins in 1.66ms
+✔ Adding native android project in android in 25.57ms
+✔ add in 25.79ms
+✔ Copying web assets from www to android/app/src/main/assets/public in 1.70ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 282.32μs
+✔ copy android in 7.83ms
+✔ Updating Android plugins in 1.36ms
 [info] Found 7 Capacitor plugins for android:
        @capacitor/camera@6.1.3
        @capacitor/clipboard@6.0.3
@@ -28,16 +28,16 @@ added 106 packages in 4s
        @capacitor/haptics@6.0.3
        @capacitor-community/speech-recognition@6.0.1
        @capacitor-community/text-to-speech@5.1.0
-✔ update android in 28.78ms
-✔ Syncing Gradle in 191.55μs
+✔ update android in 23.75ms
+✔ Syncing Gradle in 162.12μs
 [success] android platform added!
 Follow the Developer Workflow guide to get building:
 https://capacitorjs.com/docs/basics/workflow
 [warn] The bundledWebRuntime configuration option has been deprecated. Can be safely deleted.
-✔ Copying web assets from www to android/app/src/main/assets/public in 5.59ms
-✔ Creating capacitor.config.json in android/app/src/main/assets in 1.07ms
-✔ copy android in 15.22ms
-✔ Updating Android plugins in 1.71ms
+✔ Copying web assets from www to android/app/src/main/assets/public in 4.07ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 764.03μs
+✔ copy android in 11.64ms
+✔ Updating Android plugins in 1.22ms
 [info] Found 7 Capacitor plugins for android:
        @capacitor/camera@6.1.3
        @capacitor/clipboard@6.0.3
@@ -46,8 +46,8 @@ https://capacitorjs.com/docs/basics/workflow
        @capacitor/haptics@6.0.3
        @capacitor-community/speech-recognition@6.0.1
        @capacitor-community/text-to-speech@5.1.0
-✔ update android in 38.35ms
-[info] Sync finished in 0.069s
+✔ update android in 33.06ms
+[info] Sync finished in 0.056s
 OK: AndroidManifest.xml обновлён
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -63,6 +63,7 @@ OK: AndroidManifest.xml обновлён
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -95,7 +96,16 @@ OK: AndroidManifest.xml обновлён
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
-        <service android:name=".ScreenCaptureService" android:foregroundServiceType="mediaProjection" android:exported="false"/>
+        <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="${applicationId}.fileprovider"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/file_paths" />
+    </provider>
+    <service android:name=".ScreenCaptureService" android:foregroundServiceType="mediaProjection" android:exported="false"/>
     <service android:name=".NexusAccessibilityService" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
         <intent-filter>
             <action android:name="android.accessibilityservice.AccessibilityService"/>
@@ -110,15 +120,15 @@ OK: AndroidManifest.xml обновлён
 </manifest>
 
 --- java ---
-total 40
-drwxr-xr-x 2 runner runner 4096 Dec  1 16:03 .
-drwxr-xr-x 3 runner runner 4096 Dec  1 16:03 ..
--rw-r--r-- 1 runner runner  412 Dec  1 16:03 MainActivity.java
--rw-r--r-- 1 runner runner 2353 Dec  1 16:03 NexusAccessibilityService.java
--rw-r--r-- 1 runner runner 3141 Dec  1 16:03 NexusControlPlugin.java
--rw-r--r-- 1 runner runner 4144 Dec  1 16:03 NexusNativePlugin.java
--rw-r--r-- 1 runner runner 6751 Dec  1 16:03 ScreenCaptureService.java
--rw-r--r-- 1 runner runner 3362 Dec  1 16:03 ScreenPlugin.java
+total 44
+drwxr-xr-x 2 runner runner 4096 Dec  1 16:08 .
+drwxr-xr-x 3 runner runner 4096 Dec  1 16:08 ..
+-rw-r--r-- 1 runner runner  412 Dec  1 16:08 MainActivity.java
+-rw-r--r-- 1 runner runner 2353 Dec  1 16:08 NexusAccessibilityService.java
+-rw-r--r-- 1 runner runner 3141 Dec  1 16:08 NexusControlPlugin.java
+-rw-r--r-- 1 runner runner 8434 Dec  1 16:08 NexusNativePlugin.java
+-rw-r--r-- 1 runner runner 6751 Dec  1 16:08 ScreenCaptureService.java
+-rw-r--r-- 1 runner runner 3362 Dec  1 16:08 ScreenPlugin.java
 Downloading https://services.gradle.org/distributions/gradle-8.2.1-all.zip
 ..................10%..................20%...................30%..................40%...................50%..................60%..................70%...................80%..................90%...................100%
 
@@ -148,18 +158,18 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :capacitor-android:preBuild UP-TO-DATE
 > Task :capacitor-android:preDebugBuild UP-TO-DATE
 > Task :app:javaPreCompileDebug
-> Task :capacitor-android:writeDebugAarMetadata
 > Task :capacitor-camera:preBuild UP-TO-DATE
 > Task :capacitor-camera:preDebugBuild UP-TO-DATE
+> Task :capacitor-android:writeDebugAarMetadata
 > Task :capacitor-clipboard:preBuild UP-TO-DATE
 > Task :capacitor-clipboard:preDebugBuild UP-TO-DATE
 > Task :capacitor-camera:writeDebugAarMetadata
 > Task :capacitor-community-speech-recognition:preBuild UP-TO-DATE
 > Task :capacitor-community-speech-recognition:preDebugBuild UP-TO-DATE
 > Task :capacitor-clipboard:writeDebugAarMetadata
+> Task :capacitor-community-speech-recognition:writeDebugAarMetadata
 > Task :capacitor-community-text-to-speech:preBuild UP-TO-DATE
 > Task :capacitor-community-text-to-speech:preDebugBuild UP-TO-DATE
-> Task :capacitor-community-speech-recognition:writeDebugAarMetadata
 > Task :capacitor-cordova-android-plugins:preBuild UP-TO-DATE
 > Task :capacitor-cordova-android-plugins:preDebugBuild UP-TO-DATE
 > Task :capacitor-community-text-to-speech:writeDebugAarMetadata
@@ -167,11 +177,11 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :capacitor-device:preDebugBuild UP-TO-DATE
 > Task :capacitor-cordova-android-plugins:writeDebugAarMetadata
 > Task :capacitor-geolocation:preBuild UP-TO-DATE
-> Task :capacitor-geolocation:preDebugBuild UP-TO-DATE
 > Task :capacitor-device:writeDebugAarMetadata
-> Task :capacitor-geolocation:writeDebugAarMetadata
+> Task :capacitor-geolocation:preDebugBuild UP-TO-DATE
 > Task :capacitor-haptics:preBuild UP-TO-DATE
 > Task :capacitor-haptics:preDebugBuild UP-TO-DATE
+> Task :capacitor-geolocation:writeDebugAarMetadata
 > Task :capacitor-haptics:writeDebugAarMetadata
 > Task :app:generateDebugResValues
 > Task :app:checkDebugAarMetadata
@@ -210,19 +220,19 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :capacitor-android:extractDeepLinksDebug
 > Task :capacitor-camera:extractDeepLinksDebug
 > Task :app:parseDebugLocalResources
-> Task :capacitor-android:processDebugManifest
 > Task :capacitor-clipboard:extractDeepLinksDebug
+> Task :capacitor-clipboard:processDebugManifest
+> Task :capacitor-android:processDebugManifest
 > Task :capacitor-camera:processDebugManifest
 > Task :capacitor-community-speech-recognition:extractDeepLinksDebug
-> Task :capacitor-clipboard:processDebugManifest
 > Task :capacitor-community-text-to-speech:extractDeepLinksDebug
-> Task :capacitor-community-speech-recognition:processDebugManifest
 > Task :capacitor-cordova-android-plugins:extractDeepLinksDebug
+> Task :capacitor-community-speech-recognition:processDebugManifest
 > Task :capacitor-community-text-to-speech:processDebugManifest
-> Task :capacitor-device:extractDeepLinksDebug
-> Task :capacitor-geolocation:extractDeepLinksDebug
 > Task :capacitor-cordova-android-plugins:processDebugManifest
+> Task :capacitor-device:extractDeepLinksDebug
 > Task :capacitor-device:processDebugManifest
+> Task :capacitor-geolocation:extractDeepLinksDebug
 > Task :capacitor-haptics:extractDeepLinksDebug
 > Task :capacitor-geolocation:processDebugManifest
 > Task :capacitor-haptics:processDebugManifest
@@ -231,10 +241,10 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 > Task :capacitor-camera:compileDebugLibraryResources
-> Task :capacitor-clipboard:compileDebugLibraryResources
 > Task :app:processDebugManifestForPackage
-> Task :capacitor-android:parseDebugLocalResources
 > Task :capacitor-camera:parseDebugLocalResources
+> Task :capacitor-android:parseDebugLocalResources
+> Task :capacitor-clipboard:compileDebugLibraryResources
 > Task :capacitor-clipboard:parseDebugLocalResources
 > Task :capacitor-community-speech-recognition:compileDebugLibraryResources
 > Task :capacitor-camera:generateDebugRFile
@@ -243,16 +253,16 @@ Warning: SDK processing. This version only understands SDK XML versions up to 3 
 > Task :capacitor-community-text-to-speech:compileDebugLibraryResources
 > Task :capacitor-community-speech-recognition:parseDebugLocalResources
 > Task :capacitor-community-text-to-speech:parseDebugLocalResources
-> Task :capacitor-community-text-to-speech:generateDebugRFile
 > Task :capacitor-community-speech-recognition:generateDebugRFile
 > Task :capacitor-cordova-android-plugins:compileDebugLibraryResources
+> Task :capacitor-community-text-to-speech:generateDebugRFile
 > Task :capacitor-cordova-android-plugins:parseDebugLocalResources
 > Task :capacitor-device:compileDebugLibraryResources
 > Task :capacitor-cordova-android-plugins:generateDebugRFile
 > Task :capacitor-device:parseDebugLocalResources
 > Task :capacitor-geolocation:compileDebugLibraryResources
-> Task :capacitor-device:generateDebugRFile
 > Task :capacitor-geolocation:parseDebugLocalResources
+> Task :capacitor-device:generateDebugRFile
 > Task :capacitor-haptics:compileDebugLibraryResources
 > Task :capacitor-geolocation:generateDebugRFile
 > Task :capacitor-haptics:parseDebugLocalResources
@@ -270,11 +280,9 @@ Note: Recompile with -Xlint:unchecked for details.
 > Task :capacitor-cordova-android-plugins:javaPreCompileDebug
 > Task :capacitor-device:javaPreCompileDebug
 > Task :capacitor-cordova-android-plugins:compileDebugJavaWithJavac NO-SOURCE
+> Task :capacitor-android:bundleLibCompileToJarDebug
 > Task :capacitor-cordova-android-plugins:bundleLibCompileToJarDebug
 > Task :capacitor-geolocation:javaPreCompileDebug
-> Task :capacitor-haptics:javaPreCompileDebug
-> Task :capacitor-android:bundleLibCompileToJarDebug
-> Task :app:mergeDebugShaders
 > Task :app:processDebugResources
 
 > Task :capacitor-camera:compileDebugJavaWithJavac
@@ -297,13 +305,15 @@ Note: Recompile with -Xlint:unchecked for details.
 > Task :capacitor-device:compileDebugJavaWithJavac
 > Task :capacitor-device:bundleLibCompileToJarDebug
 > Task :capacitor-geolocation:compileDebugJavaWithJavac
+> Task :capacitor-haptics:javaPreCompileDebug
 > Task :capacitor-geolocation:bundleLibCompileToJarDebug
+> Task :app:mergeDebugShaders
 > Task :capacitor-haptics:compileDebugJavaWithJavac
 > Task :capacitor-haptics:bundleLibCompileToJarDebug
 > Task :app:compileDebugShaders NO-SOURCE
 
 > Task :app:compileDebugJavaWithJavac
-Note: /home/runner/work/nexus_ai_control/nexus_ai_control/android/app/src/main/java/com/nexus/aicontrol/ScreenCaptureService.java uses or overrides a deprecated API.
+Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:generateDebugAssets UP-TO-DATE
@@ -345,8 +355,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :capacitor-haptics:packageDebugAssets
 > Task :app:mergeDebugAssets
 > Task :capacitor-camera:bundleLibRuntimeToJarDebug
-> Task :app:compressDebugAssets
 > Task :capacitor-clipboard:bundleLibRuntimeToJarDebug
+> Task :app:compressDebugAssets
 > Task :capacitor-android:bundleLibRuntimeToJarDebug
 > Task :capacitor-device:bundleLibRuntimeToJarDebug
 > Task :capacitor-geolocation:bundleLibRuntimeToJarDebug
@@ -371,21 +381,22 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mergeDebugGlobalSynthetics
 WARNING: /home/runner/.gradle/caches/transforms-3/8ddc58df0346cae91c8be1c7d4a4fd89/transformed/play-services-location-21.1.0-runtime.jar: D8: The companion object Companion could not be found in class com.google.android.gms.internal.location.zze
 
+> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugJniLibFolders
 > Task :capacitor-android:mergeDebugJniLibFolders
 > Task :capacitor-android:mergeDebugNativeLibs NO-SOURCE
 > Task :capacitor-android:copyDebugJniLibsProjectOnly
+> Task :app:mergeProjectDexDebug
 > Task :capacitor-camera:mergeDebugJniLibFolders
 > Task :capacitor-camera:mergeDebugNativeLibs NO-SOURCE
-> Task :app:checkDebugDuplicateClasses
 > Task :capacitor-camera:copyDebugJniLibsProjectOnly
 > Task :capacitor-clipboard:mergeDebugJniLibFolders
 > Task :capacitor-clipboard:mergeDebugNativeLibs NO-SOURCE
-> Task :capacitor-clipboard:copyDebugJniLibsProjectOnly
 > Task :capacitor-community-speech-recognition:mergeDebugJniLibFolders
+> Task :capacitor-clipboard:copyDebugJniLibsProjectOnly
+> Task :app:mergeLibDexDebug
 > Task :capacitor-community-speech-recognition:mergeDebugNativeLibs NO-SOURCE
 > Task :capacitor-community-speech-recognition:copyDebugJniLibsProjectOnly
-> Task :app:mergeLibDexDebug
 > Task :capacitor-community-text-to-speech:mergeDebugJniLibFolders
 > Task :capacitor-community-text-to-speech:mergeDebugNativeLibs NO-SOURCE
 > Task :capacitor-community-text-to-speech:copyDebugJniLibsProjectOnly
@@ -397,11 +408,10 @@ WARNING: /home/runner/.gradle/caches/transforms-3/8ddc58df0346cae91c8be1c7d4a4fd
 > Task :capacitor-device:copyDebugJniLibsProjectOnly
 > Task :capacitor-geolocation:mergeDebugJniLibFolders
 > Task :capacitor-geolocation:mergeDebugNativeLibs NO-SOURCE
-> Task :capacitor-haptics:mergeDebugJniLibFolders
 > Task :capacitor-geolocation:copyDebugJniLibsProjectOnly
+> Task :capacitor-haptics:mergeDebugJniLibFolders
 > Task :capacitor-haptics:mergeDebugNativeLibs NO-SOURCE
 > Task :capacitor-haptics:copyDebugJniLibsProjectOnly
-> Task :app:mergeProjectDexDebug
 > Task :app:validateSigningDebug
 > Task :app:mergeDebugNativeLibs NO-SOURCE
 > Task :app:stripDebugDebugSymbols NO-SOURCE
@@ -431,21 +441,21 @@ WARNING: /home/runner/.gradle/caches/transforms-3/8ddc58df0346cae91c8be1c7d4a4fd
 > Task :capacitor-clipboard:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-camera:mergeDebugJavaResource
 > Task :capacitor-clipboard:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-clipboard:extractDebugAnnotations
 > Task :capacitor-camera:syncDebugLibJars
 > Task :capacitor-camera:bundleDebugAar
 > Task :capacitor-camera:assembleDebug
-> Task :capacitor-clipboard:extractDebugAnnotations
 > Task :capacitor-clipboard:extractDeepLinksForAarDebug
 > Task :capacitor-clipboard:mergeDebugGeneratedProguardFiles
 > Task :capacitor-clipboard:mergeDebugConsumerProguardFiles
 > Task :capacitor-clipboard:prepareDebugArtProfile
 > Task :capacitor-clipboard:prepareLintJarForPublish
-> Task :capacitor-community-speech-recognition:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-clipboard:mergeDebugJavaResource
-> Task :capacitor-community-speech-recognition:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-community-speech-recognition:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-clipboard:syncDebugLibJars
 > Task :capacitor-clipboard:bundleDebugAar
 > Task :capacitor-clipboard:assembleDebug
+> Task :capacitor-community-speech-recognition:copyDebugJniLibsProjectAndLocalJars
 > Task :capacitor-community-speech-recognition:extractDebugAnnotations
 > Task :capacitor-community-speech-recognition:extractDeepLinksForAarDebug
 > Task :capacitor-community-speech-recognition:mergeDebugGeneratedProguardFiles
@@ -453,50 +463,50 @@ WARNING: /home/runner/.gradle/caches/transforms-3/8ddc58df0346cae91c8be1c7d4a4fd
 > Task :capacitor-community-speech-recognition:prepareDebugArtProfile
 > Task :capacitor-community-speech-recognition:prepareLintJarForPublish
 > Task :capacitor-community-text-to-speech:stripDebugDebugSymbols NO-SOURCE
-> Task :capacitor-community-speech-recognition:mergeDebugJavaResource
 > Task :capacitor-community-text-to-speech:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-community-speech-recognition:mergeDebugJavaResource
+> Task :capacitor-community-text-to-speech:extractDebugAnnotations
 > Task :capacitor-community-speech-recognition:syncDebugLibJars
 > Task :capacitor-community-speech-recognition:bundleDebugAar
 > Task :capacitor-community-speech-recognition:assembleDebug
-> Task :capacitor-community-text-to-speech:extractDebugAnnotations
 > Task :capacitor-community-text-to-speech:extractDeepLinksForAarDebug
 > Task :capacitor-community-text-to-speech:mergeDebugGeneratedProguardFiles
 > Task :capacitor-community-text-to-speech:mergeDebugConsumerProguardFiles
 > Task :capacitor-community-text-to-speech:prepareDebugArtProfile
 > Task :capacitor-community-text-to-speech:prepareLintJarForPublish
-> Task :capacitor-community-text-to-speech:mergeDebugJavaResource
 > Task :capacitor-cordova-android-plugins:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-community-text-to-speech:mergeDebugJavaResource
+> Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectAndLocalJars
 > Task :capacitor-community-text-to-speech:syncDebugLibJars
 > Task :capacitor-community-text-to-speech:bundleDebugAar
 > Task :capacitor-community-text-to-speech:assembleDebug
-> Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectAndLocalJars
 > Task :capacitor-cordova-android-plugins:extractDebugAnnotations
 > Task :capacitor-cordova-android-plugins:extractDeepLinksForAarDebug
 > Task :capacitor-cordova-android-plugins:mergeDebugGeneratedProguardFiles
 > Task :capacitor-cordova-android-plugins:mergeDebugConsumerProguardFiles
 > Task :capacitor-cordova-android-plugins:prepareDebugArtProfile
 > Task :capacitor-cordova-android-plugins:prepareLintJarForPublish
-> Task :capacitor-device:stripDebugDebugSymbols NO-SOURCE
-> Task :capacitor-cordova-android-plugins:mergeDebugJavaResource
-> Task :capacitor-device:copyDebugJniLibsProjectAndLocalJars
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
+> Task :capacitor-device:stripDebugDebugSymbols NO-SOURCE
+> Task :capacitor-device:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-cordova-android-plugins:mergeDebugJavaResource
+> Task :capacitor-device:extractDebugAnnotations
 > Task :capacitor-cordova-android-plugins:syncDebugLibJars
 > Task :capacitor-cordova-android-plugins:bundleDebugAar
 > Task :capacitor-cordova-android-plugins:assembleDebug
-> Task :capacitor-device:extractDebugAnnotations
 > Task :capacitor-device:extractDeepLinksForAarDebug
 > Task :capacitor-device:mergeDebugGeneratedProguardFiles
 > Task :capacitor-device:mergeDebugConsumerProguardFiles
 > Task :capacitor-device:prepareDebugArtProfile
 > Task :capacitor-device:prepareLintJarForPublish
-> Task :capacitor-geolocation:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-device:mergeDebugJavaResource
-> Task :capacitor-geolocation:copyDebugJniLibsProjectAndLocalJars
+> Task :capacitor-geolocation:stripDebugDebugSymbols NO-SOURCE
 > Task :capacitor-device:syncDebugLibJars
 > Task :capacitor-device:bundleDebugAar
 > Task :capacitor-device:assembleDebug
+> Task :capacitor-geolocation:copyDebugJniLibsProjectAndLocalJars
 > Task :capacitor-geolocation:extractDebugAnnotations
 > Task :capacitor-geolocation:extractDeepLinksForAarDebug
 > Task :capacitor-geolocation:mergeDebugGeneratedProguardFiles
@@ -520,7 +530,7 @@ WARNING: /home/runner/.gradle/caches/transforms-3/8ddc58df0346cae91c8be1c7d4a4fd
 > Task :capacitor-haptics:bundleDebugAar
 > Task :capacitor-haptics:assembleDebug
 
-BUILD SUCCESSFUL in 1m 40s
+BUILD SUCCESSFUL in 1m 26s
 264 actionable tasks: 264 executed
 OK: APK собран — android/app/build/outputs/apk/debug/app-debug.apk (6.5M)
 OK: APK опубликован в Releases (тег apk-latest)
